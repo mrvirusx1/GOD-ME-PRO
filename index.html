@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GOD + ME ✝️</title>
+
+<script async src="https://www.tiktok.com/embed.js"></script>
+
+<style>
+:root{
+--gold:#d4af37;
+--dark:#000;
+--light:#fff;
+}
+
+body{
+margin:0;
+font-family:Georgia,serif;
+background:radial-gradient(circle,#111,#000);
+color:var(--light);
+text-align:center;
+}
+
+header{
+padding:60px 20px;
+border-bottom:2px solid var(--gold);
+}
+
+.logo{
+width:170px;
+border-radius:50%;
+box-shadow:0 0 40px var(--gold);
+}
+
+h1{
+color:var(--gold);
+letter-spacing:5px;
+font-size:3rem;
+}
+
+.section{
+padding:50px 20px;
+}
+
+.box{
+max-width:900px;
+margin:auto;
+border:2px solid var(--gold);
+border-radius:20px;
+padding:30px;
+background:rgba(212,175,55,.06);
+box-shadow:0 0 30px rgba(212,175,55,.3);
+}
+
+h2{color:var(--gold);}
+
+button{
+padding:12px 30px;
+border:none;
+border-radius:30px;
+background:linear-gradient(135deg,#ffd700,#b8860b);
+color:#000;
+cursor:pointer;
+font-weight:bold;
+margin:10px;
+box-shadow:0 0 15px var(--gold);
+}
+
+input, textarea{
+width:90%;
+max-width:500px;
+padding:12px;
+margin:10px 0;
+border-radius:10px;
+border:none;
+}
+
+footer{
+padding:25px;
+border-top:2px solid var(--gold);
+font-size:.9rem;
+color:#ccc;
+}
+
+a{color:var(--gold);text-decoration:none;}
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:var(--gold);
+color:#000;
+padding:15px 20px;
+border-radius:50px;
+font-weight:bold;
+box-shadow:0 0 20px var(--gold);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<img src="https://files.catbox.moe/f90319.png" class="logo">
+<h1>GOD + ME ✝️</h1>
+<p>Faith • Purpose • Strength</p>
+<div id="clock" style="color:gold;"></div>
+</header>
+
+<!-- DAILY VERSE -->
+<section class="section">
+<div class="box">
+<h2>📖 Word of the Day</h2>
+<p id="dailyVerse" style="font-style:italic;font-size:1.3rem;"></p>
+</div>
+</section>
+
+<!-- BIBLE -->
+<section class="section">
+<div class="box">
+<h2>📜 Bible Reader</h2>
+<p id="bibleText">In the beginning God created the heaven and the earth. — Genesis 1:1</p>
+<button onclick="nextVerse()">Next Verse</button>
+</div>
+</section>
+
+<!-- PRAYER -->
+<section class="section">
+<div class="box">
+<h2>🙏 Daily Prayer</h2>
+<p id="prayerText"></p>
+<button onclick="newPrayer()">New Prayer</button>
+</div>
+</section>
+
+<!-- PRAYER REQUEST -->
+<section class="section">
+<div class="box">
+<h2>🕊️ Prayer Request</h2>
+<input id="name" placeholder="Your name (optional)">
+<textarea id="request" rows="4" placeholder="Write your prayer request"></textarea>
+<button onclick="sendRequest()">Submit Prayer 🙏</button>
+</div>
+</section>
+
+<!-- ADMIN PANEL -->
+<section class="section">
+<div class="box">
+<h2>🔐 Admin Panel</h2>
+
+<input id="adminUser" placeholder="Username">
+<input id="adminPass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+
+<div id="adminArea" style="display:none;">
+<h3 style="color:gold;">Prayer Requests</h3>
+<ul id="requests"></ul>
+<button onclick="clearRequests()">Clear All</button>
+</div>
+</div>
+</section>
+
+<!-- SOCIALS -->
+<section class="section">
+<div class="box">
+<h2>🌐 Follow the Ministry</h2>
+<p>
+<a href="https://www.tiktok.com/@godplusme1" target="_blank">TikTok</a> |
+<a href="https://www.facebook.com/share/1AVZbyeCx9/" target="_blank">Facebook</a>
+</p>
+</div>
+</section>
+
+<!-- TIKTOK -->
+<section class="section">
+<h2>🎵 TikTok Community</h2>
+<blockquote class="tiktok-embed"
+cite="https://www.tiktok.com/@godplusme1"
+data-unique-id="godplusme1"
+data-embed-type="creator"
+style="max-width:780px;min-width:325px;">
+<section>
+<a target="_blank" href="https://www.tiktok.com/@godplusme1">@godplusme1</a>
+</section>
+</blockquote>
+</section>
+
+<footer>
+© GOD + ME ✝️ — Faith Over Fear<br>
+Admin WhatsApp: +263714373922
+</footer>
+
+<a class="whatsapp" href="https://wa.me/263714373922" target="_blank">
+💬 WhatsApp Admin
+</a>
+
+<script>
+const verses=[
+"With God all things are possible. — Matthew 19:26",
+"The Lord is my shepherd; I shall not want. — Psalm 23:1",
+"Trust in the Lord with all your heart. — Proverbs 3:5",
+"I can do all things through Christ. — Philippians 4:13"
+];
+
+const prayers=[
+"Lord, strengthen my faith.",
+"God, guide my steps.",
+"Jesus, give me peace.",
+"Father, I trust You."
+];
+
+let v=0;
+let storedRequests=[];
+
+document.getElementById("dailyVerse").innerText=
+verses[new Date().getDate()%verses.length];
+
+function nextVerse(){
+v=(v+1)%verses.length;
+document.getElementById("bibleText").innerText=verses[v];
+}
+
+function newPrayer(){
+document.getElementById("prayerText").innerText=
+prayers[Math.floor(Math.random()*prayers.length)];
+}
+newPrayer();
+
+function sendRequest(){
+const name=document.getElementById("name").value||"Anonymous";
+const req=document.getElementById("request").value;
+if(!req) return alert("Write a prayer request");
+storedRequests.push(name+": "+req);
+alert("Prayer sent 🙏");
+document.getElementById("request").value="";
+}
+
+function login(){
+if(adminUser.value==="admin" && adminPass.value==="godplusme"){
+adminArea.style.display="block";
+updateList();
+}else alert("Wrong login");
+}
+
+function updateList(){
+requests.innerHTML="";
+storedRequests.forEach(r=>{
+const li=document.createElement("li");
+li.textContent=r;
+requests.appendChild(li);
+});
+}
+
+function clearRequests(){
+storedRequests=[];
+updateList();
+}
+
+function clock(){
+clock.innerText=new Date().toLocaleTimeString();
+}
+setInterval(clock,1000);
+clock();
+</script>
+
+</body>
+</html>
